@@ -1322,6 +1322,10 @@ Sections
     gap: 2rem;
 }
 
+.sectionAbout .aboutBio strong {
+    color: #FF9000;
+}
+
 .sectionAbout h1 {
     cursor: default;
     color: var(--grey-4);
