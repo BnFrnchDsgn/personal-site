@@ -163,32 +163,6 @@
             });
         }
 
-        // function cursor3D() {
-
-        // $('.cursor3D').each(function () {
-        //     const $el = $(this);
-
-        //     $el.on('mousemove', function (e) {
-        //     const rect = this.getBoundingClientRect();
-        //     const x = e.clientX - rect.left;
-        //     const y = e.clientY - rect.top;
-        //     const centerX = rect.width / 2;
-        //     const centerY = rect.height / 2;
-
-        //     // Calculate rotation (subtle)
-        //     const rotateX = ((y - centerY) / centerY) * -15; // up/down tilt
-        //     const rotateY = ((x - centerX) / centerX) * 15;  // left/right tilt
-
-        //     $el.css('transform', `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`);
-        //     });
-
-        //     $el.on('mouseleave', function () {
-        //     $el.css('transform', 'rotateX(0deg) rotateY(0deg)');
-        //     });
-        // });
-
-        // }
-
         function cursor3D() {
             $('.cursor3D').each(function () {
                 const $el = $(this);

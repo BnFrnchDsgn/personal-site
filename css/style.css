@@ -351,12 +351,6 @@ Micro-Interactions
 
 /* Cursor 3D */
 
-/* .cursor3D {
-    transition: transform 0.2s ease;
-    transform-style: preserve-3d;
-    will-change: transform;
-} */
-
 .cursor3D {
     transition: transform 0.15s ease-out;
     transform-style: preserve-3d;
@@ -899,7 +893,8 @@ Sections
     color: var(--grey-4);
     text-decoration: none;
     line-height: var(--line-height-normal);
-    aspect-ratio: auto; /* overrides .sectionWorkAll a */
+    aspect-ratio: auto;
+    /* overrides .sectionWorkAll a */
     display: inline;
     width: auto;
     transition: 0.2s;
@@ -1899,7 +1894,7 @@ Sections
 .sectionWorkAll .workList {
     display: grid;
     grid-template-columns: repeat(1, 1fr);
-    gap: var(--spacing-large);
+    gap: 6rem;
 }
 
 .sectionWorkAll .workList .listEntry {
@@ -1940,6 +1935,11 @@ Sections
 
     .sectionWorkAll .workList {
         grid-template-columns: repeat(1, 1fr);
+        gap: 5rem;
+    }
+
+    .sectionWorkAll .workList .listEntry {
+        gap: var(--spacing-small);
     }
 
 }
@@ -2097,6 +2097,7 @@ Sections
         padding: var(--spacing-medium) 0;
         gap: var(--spacing-small);
     }
+
     .sectionWorkTable .listBody .bodyRow>div:nth-child(1) p {
         color: var(--grey-4);
     }
