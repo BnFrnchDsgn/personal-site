@@ -351,11 +351,23 @@ Micro-Interactions
 
 /* Cursor 3D */
 
-.cursor3D {
+/* .cursor3D {
     transition: transform 0.2s ease;
     transform-style: preserve-3d;
     will-change: transform;
+} */
+
+.cursor3D {
+    transition: transform 0.15s ease-out;
+    transform-style: preserve-3d;
+    will-change: transform;
 }
+
+.projectCard,
+.listEntry {
+    perspective: 1200px;
+}
+
 
 /* Cursor Preview */
 
@@ -874,7 +886,7 @@ Sections
     align-items: center;
     justify-content: space-between;
     gap: var(--spacing);
-    padding: 0 var(--spacing-tight);
+    padding: var(--spacing-small) var(--spacing-tight) 0;
 }
 
 .cardMeta h3 {

@@ -40,12 +40,12 @@
                     const x = e.pageX - centerX;
                     const y = e.pageY - centerY;
                     const angle = Math.atan2(y, x) * (180 / Math.PI);
-        
+
                     // Normalize angle to 0-360
                     const normalizedAngle = (angle + 360) % 360;
-        
+
                     const gradient = `linear-gradient(${normalizedAngle}deg, rgba(229,229,229,1) 0%, rgba(169,167,167,1) 20%, rgba(255,255,255,1) 50%, rgba(169,167,167,1) 80%, rgba(229,229,229,1) 100%)`;
-        
+
                     $(this).css('--metal-gradient-linear', gradient);
                 });
             });
@@ -146,13 +146,13 @@
             const sensitivity = 0.02;
             const $shiftContainers = $('.cursorShift, .cursorShiftInverse');
 
-            $(document).on('mousemove', function(e) {
+            $(document).on('mousemove', function (e) {
                 const winW = $(window).width();
                 const winH = $(window).height();
                 const offsetX = (e.pageX - winW / 3) * sensitivity;
                 const offsetY = (e.pageY - winH / 3) * sensitivity;
 
-                $shiftContainers.each(function() {
+                $shiftContainers.each(function () {
                     const $el = $(this);
                     const isInverse = $el.hasClass('cursorShiftInverse');
                     const x = isInverse ? -offsetX : offsetX;
@@ -163,30 +163,60 @@
             });
         }
 
+        // function cursor3D() {
+
+        // $('.cursor3D').each(function () {
+        //     const $el = $(this);
+
+        //     $el.on('mousemove', function (e) {
+        //     const rect = this.getBoundingClientRect();
+        //     const x = e.clientX - rect.left;
+        //     const y = e.clientY - rect.top;
+        //     const centerX = rect.width / 2;
+        //     const centerY = rect.height / 2;
+
+        //     // Calculate rotation (subtle)
+        //     const rotateX = ((y - centerY) / centerY) * -15; // up/down tilt
+        //     const rotateY = ((x - centerX) / centerX) * 15;  // left/right tilt
+
+        //     $el.css('transform', `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`);
+        //     });
+
+        //     $el.on('mouseleave', function () {
+        //     $el.css('transform', 'rotateX(0deg) rotateY(0deg)');
+        //     });
+        // });
+
+        // }
+
         function cursor3D() {
-            
-        $('.cursor3D').each(function () {
-            const $el = $(this);
+            $('.cursor3D').each(function () {
+                const $el = $(this);
 
-            $el.on('mousemove', function (e) {
-            const rect = this.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
+                $el.on('mousemove', function (e) {
+                    const rect = this.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
 
-            // Calculate rotation (subtle)
-            const rotateX = ((y - centerY) / centerY) * -15; // up/down tilt
-            const rotateY = ((x - centerX) / centerX) * 15;  // left/right tilt
+                    // Subtle tilt (5deg max instead of 15deg)
+                    const rotateX = ((y - centerY) / centerY) * -5;
+                    const rotateY = ((x - centerX) / centerX) * 5;
 
-            $el.css('transform', `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`);
+                    $el.css(
+                        'transform',
+                        `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`
+                    );
+                });
+
+                $el.on('mouseleave', function () {
+                    $el.css(
+                        'transform',
+                        'perspective(1200px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)'
+                    );
+                });
             });
-
-            $el.on('mouseleave', function () {
-            $el.css('transform', 'rotateX(0deg) rotateY(0deg)');
-            });
-        });
-
         }
 
         function cursorPreview() {
@@ -223,18 +253,18 @@
 
             function checkVisibility() {
                 $('.scrollEaseIn').each(function () {
-                const $el = $(this);
-                const rect = this.getBoundingClientRect();
-                const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+                    const $el = $(this);
+                    const rect = this.getBoundingClientRect();
+                    const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
 
-                if (isVisible && !$el.hasClass('visible')) {
-                    $el.addClass('visible');
+                    if (isVisible && !$el.hasClass('visible')) {
+                        $el.addClass('visible');
 
-                    // Remove scrollEaseIn class after 3s
-                    setTimeout(() => {
-                    $el.removeClass('scrollEaseIn');
-                    }, 1500);
-                }
+                        // Remove scrollEaseIn class after 3s
+                        setTimeout(() => {
+                            $el.removeClass('scrollEaseIn');
+                        }, 1500);
+                    }
                 });
             }
 
@@ -248,7 +278,7 @@
             $('.entryTimeline').on('click', '.cursorFill, .current', function () {
                 const targetId = $(this).data('target');
                 const $target = $('#' + targetId);
-                
+
                 if ($target.length) {
                     window.scrollTo({
                         top: $target.offset().top - 50,
@@ -258,24 +288,24 @@
             });
 
         }
-        
+
         function enableMobileMenu() {
 
-        $('.menuControl button').on('click', function () {
-            const $button = $(this);
-            const $menu = $('.menuList');
+            $('.menuControl button').on('click', function () {
+                const $button = $(this);
+                const $menu = $('.menuList');
 
-            $button.toggleClass('closed open');           // Toggle button state
-            $menu.toggleClass('hidden visible');          // Toggle menu visibility
+                $button.toggleClass('closed open'); // Toggle button state
+                $menu.toggleClass('hidden visible'); // Toggle menu visibility
 
-            const isMenuOpen = $button.hasClass('open') && $menu.hasClass('visible');
+                const isMenuOpen = $button.hasClass('open') && $menu.hasClass('visible');
 
-            if (isMenuOpen) {
-            $('body').css('overflow', 'hidden');
-            } else {
-            $('body').css('overflow', '');
-            }
-        });
+                if (isMenuOpen) {
+                    $('body').css('overflow', 'hidden');
+                } else {
+                    $('body').css('overflow', '');
+                }
+            });
 
         }
 
