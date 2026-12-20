@@ -27,7 +27,7 @@ Variables
     /* Typography */
     --font-display: 'monotype-grotesque-display-e', Helvetica, Arial, sans-serif;
     --font-body: 'stevie-sans', Helvetica, Arial, sans-serif;
-    --font-size-display_large: clamp(4rem, 2.5882rem + 2.9412vw, 7rem);
+    --font-size-display_large: clamp(4rem, 2.5882rem + 2.9412vw, 6rem);
     --font-size-display_medium: 3rem;
     --font-size-display_small: clamp(1.3rem, calc(1.3rem + ((1vw - 0.48rem) * 1.3889)), 2.4rem);
     --font-size-main_heading: 1.6rem;
@@ -767,7 +767,7 @@ Sections
     }
 
     100% {
-        filter: opacity(0.66) blur(0);
+        filter: opacity(0.4) blur(0);
     }
 
 }
