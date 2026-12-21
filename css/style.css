@@ -305,10 +305,6 @@ Micro-Interactions
         transform 0.2s ease;
 }
 
-.cursorCircle.is-filling.in-header {
-
-}
-
 .cursorFill.is-filling {
     color: var(--grey-4) !important;
     border-color: transparent !important;
