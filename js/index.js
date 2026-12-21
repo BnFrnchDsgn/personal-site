@@ -139,6 +139,14 @@
                 } else {
                     $circle.removeClass('is-highlighting');
                 }
+
+                // Prevent .cursorCircle blend mode while hovering the header
+                $('.headerCursor').on('mouseenter', function () {
+                    $('.cursorCircle').addClass('in-header');
+                }).on('mouseleave', function () {
+                    $('.cursorCircle').removeClass('in-header');
+                });
+
             });
         }
 
