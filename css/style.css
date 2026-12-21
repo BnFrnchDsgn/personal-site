@@ -484,7 +484,12 @@ header .headerNavItems a {
     transition: 0.2s;
 }
 
-header .headerNavItems a:is(:focus-visible, :hover),
+header .headerNavItems a:is(:focus-visible, :hover) {
+    color: var(--black);
+    border-color: var(--grey-4);
+    background-color: var(--grey-4);
+}
+
 header .headerNavItems a.active {
     color: var(--black);
     border-color: var(--grey-4);
