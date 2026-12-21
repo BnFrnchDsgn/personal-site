@@ -305,8 +305,8 @@ Micro-Interactions
         transform 0.2s ease;
 }
 
-.cursorCircle.is-filling.headerCursor {
-    
+.cursorCircle.is-filling.in-header {
+
 }
 
 .cursorFill.is-filling {
