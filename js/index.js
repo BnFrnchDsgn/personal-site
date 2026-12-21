@@ -115,38 +115,32 @@
                     $('.cursorFill').removeClass('is-filling');
                 }
 
-                // NEW: Check for cursorHighlight elements
+                // Only check cursorHighlight when not actively filling a .cursorFill element
                 let isHighlighting = false;
-                $('.cursorHighlight').each(function () {
-                    const $el = $(this);
-                    const offset = $el.offset();
-                    const width = $el.outerWidth();
-                    const height = $el.outerHeight();
+                if (!isFilling) {
+                    $('.cursorHighlight').each(function () {
+                        const $el = $(this);
+                        const offset = $el.offset();
+                        const width = $el.outerWidth();
+                        const height = $el.outerHeight();
 
-                    const left = offset.left;
-                    const right = offset.left + width;
-                    const top = offset.top;
-                    const bottom = offset.top + height;
+                        const left = offset.left;
+                        const right = offset.left + width;
+                        const top = offset.top;
+                        const bottom = offset.top + height;
 
-                    if (mouseX >= left && mouseX <= right && mouseY >= top && mouseY <= bottom) {
-                        isHighlighting = true;
-                        return false; // break loop early
-                    }
-                });
+                        if (mouseX >= left && mouseX <= right && mouseY >= top && mouseY <= bottom) {
+                            isHighlighting = true;
+                            return false; // break loop early
+                        }
+                    });
+                }
 
                 if (isHighlighting) {
                     $circle.addClass('is-highlighting');
                 } else {
                     $circle.removeClass('is-highlighting');
                 }
-
-                // Prevent .cursorCircle blend mode while hovering the header
-                $('.headerCursor').on('mouseenter', function () {
-                    $('.cursorCircle').addClass('in-header');
-                }).on('mouseleave', function () {
-                    $('.cursorCircle').removeClass('in-header');
-                });
-
             });
         }
 
