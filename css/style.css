@@ -2264,6 +2264,10 @@ Sections
     transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
+.teaserOverlay>.teaserContent>.teaserBtn {
+    line-height: 0;
+}
+
 /* Mobile Display */
 .teaserMobile {
     display: none;
