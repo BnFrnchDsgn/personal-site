@@ -2288,7 +2288,7 @@ Sections
 }
 
 .teaserMobile .teaserBtn {
-    padding: var(--spacing) var(--spacing-large);
+    padding: var(--spacing-medium) var(--spacing-large);
 }
 
 /* Desktop Hover & Keyboard Focus States */
@@ -2316,6 +2316,11 @@ Sections
 /* Show Mobile CTA & Disable Blur Overlay on Touch / Narrow Screens */
 @media (max-width: 800px),
 (hover: none) {
+
+    .teaserCard>a {
+        pointer-events: none;
+    }
+    
     .teaserOverlay {
         display: none;
     }
