@@ -894,6 +894,10 @@ Sections
     font-weight: var(--font-weight-normal);
 }
 
+.cardMeta h3 span {
+    
+}
+
 .cardMeta h3 a {
     color: var(--grey-4);
     text-decoration: none;
@@ -2267,6 +2271,10 @@ Sections
     margin: var(--spacing-small) 0 var(--spacing);
     padding: 0 0 var(--spacing-large);
     border-bottom: var(--border_weight-normal) solid var(--grey-2);
+}
+
+.teaserMobile .teaserContent h4 {
+    font-size: var(--font-size-sub_heading);
 }
 
 .teaserMobile .teaserBtn {
