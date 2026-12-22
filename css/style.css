@@ -2203,15 +2203,6 @@ Sections
     text-align: center;
 }
 
-/* Mobile Display */
-.teaserMobile {
-    display: none;
-    align-items: flex-start;
-    justify-content: flex-start;
-    padding: var(--spacing-large, 2rem);
-    text-align: left;
-}
-
 .teaserContent {
     max-width: 420px;
     transform: translateY(15px);
@@ -2257,6 +2248,29 @@ Sections
     padding: var(--spacing-medium) var(--spacing-large);
     border-radius: var(--border_radius-full);
     transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+/* Mobile Display */
+.teaserMobile {
+    display: none;
+    align-items: flex-start;
+    justify-content: flex-start;
+    text-align: left;
+}
+
+.teaserMobile .teaserContent {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing);
+    font-family: var(--font-body);
+    margin: var(--spacing-small) 0 var(--spacing);
+    padding: 0 0 var(--spacing-large);
+    border-bottom: var(--border_weight-normal) solid var(--grey-2);
+}
+
+.teaserMobile .teaserBtn {
+    padding: var(--spacing) var(--spacing-large);
 }
 
 /* Desktop Hover & Keyboard Focus States */
