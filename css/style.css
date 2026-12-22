@@ -893,6 +893,7 @@ Sections
     flex-direction: column;
     gap: var(--spacing-small);
     color: var(--white);
+    line-height: var(--line-height-normal);
     cursor: default;
     margin: 0;
     font-size: var(--font-size-sub_heading);
@@ -901,7 +902,7 @@ Sections
 
 .cardMeta h3 span {
     display: block;
-    font-size: var(--font-size-body);
+    font-size: 0.8em;
     color: var(--grey-3);
     letter-spacing: 0.1em;
     text-transform: uppercase;
