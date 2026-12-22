@@ -51,6 +51,99 @@
             });
         }
 
+        // function cursorCircle() {
+        //     const $circle = $('<div class="cursorCircle"></div>');
+        //     $('body').append($circle);
+
+        //     let isFilling = false;
+
+        //     $(document).on('mousemove', function (e) {
+        //         const mouseX = e.pageX;
+        //         const mouseY = e.pageY;
+
+        //         if (!isFilling) {
+        //             $circle.css({
+        //                 left: mouseX + 'px',
+        //                 top: mouseY + 'px',
+        //                 width: '2rem',
+        //                 height: '2rem',
+        //                 borderRadius: '50%',
+        //                 transform: 'translate(-75%, -75%)'
+        //             });
+        //         }
+
+        //         let filled = false;
+
+        //         $('.cursorFill').each(function () {
+        //             const $el = $(this);
+        //             const offset = $el.offset();
+        //             const width = $el.outerWidth();
+        //             const height = $el.outerHeight();
+
+        //             const left = offset.left;
+        //             const right = offset.left + width;
+        //             const top = offset.top;
+        //             const bottom = offset.top + height;
+
+        //             if (mouseX >= left && mouseX <= right && mouseY >= top && mouseY <= bottom) {
+        //                 const borderRadius = $el.css('border-radius');
+
+        //                 filled = true;
+        //                 if (!isFilling) {
+        //                     isFilling = true;
+        //                     $circle.addClass('is-filling');
+        //                 }
+
+        //                 $('.cursorFill').removeClass('is-filling'); // Remove from all
+        //                 $el.addClass('is-filling');
+
+        //                 $circle.css({
+        //                     left: offset.left + width / 2 + 'px',
+        //                     top: offset.top + height / 2 + 'px',
+        //                     width: width + 'px',
+        //                     height: height + 'px',
+        //                     borderRadius: borderRadius,
+        //                     transform: 'translate(-50%, -50%)'
+        //                 });
+        //                 return false; // break loop
+        //             }
+        //         });
+
+        //         if (!filled && isFilling) {
+        //             isFilling = false;
+        //             $circle.removeClass('is-filling');
+        //             $('.cursorFill').removeClass('is-filling');
+        //         }
+
+        //         // Only check cursorHighlight when not actively filling a .cursorFill element
+        //         let isHighlighting = false;
+        //         if (!isFilling) {
+        //             $('.cursorHighlight').each(function () {
+        //                 const $el = $(this);
+        //                 const offset = $el.offset();
+        //                 const width = $el.outerWidth();
+        //                 const height = $el.outerHeight();
+
+        //                 const left = offset.left;
+        //                 const right = offset.left + width;
+        //                 const top = offset.top;
+        //                 const bottom = offset.top + height;
+
+        //                 if (mouseX >= left && mouseX <= right && mouseY >= top && mouseY <= bottom) {
+        //                     isHighlighting = true;
+        //                     return false; // break loop early
+        //                 }
+        //             });
+        //         }
+
+        //         if (isHighlighting) {
+        //             $circle.addClass('is-highlighting');
+        //         } else {
+        //             $circle.removeClass('is-highlighting');
+        //         }
+        //     });
+        // }
+
         function cursorCircle() {
             const $circle = $('<div class="cursorCircle"></div>');
             $('body').append($circle);
@@ -94,7 +187,7 @@
                             $circle.addClass('is-filling');
                         }
 
-                        $('.cursorFill').removeClass('is-filling'); // Remove from all
+                        $('.cursorFill').removeClass('is-filling');
                         $el.addClass('is-filling');
 
                         $circle.css({
@@ -105,7 +198,7 @@
                             borderRadius: borderRadius,
                             transform: 'translate(-50%, -50%)'
                         });
-                        return false; // break loop
+                        return false;
                     }
                 });
 
@@ -131,7 +224,7 @@
 
                         if (mouseX >= left && mouseX <= right && mouseY >= top && mouseY <= bottom) {
                             isHighlighting = true;
-                            return false; // break loop early
+                            return false;
                         }
                     });
                 }
