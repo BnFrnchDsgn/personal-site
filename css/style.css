@@ -2210,34 +2210,34 @@ Sections
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.75rem;
+    gap: var(--spacing-medium);
 }
 
 .teaserBadge {
-    font-size: 0.75rem;
-    font-weight: 600;
+    font-size: var(--font-size-sub_body);
+    font-weight: var(--font-weight-bold);
     text-transform: uppercase;
     letter-spacing: 0.12em;
     color: var(--grey-4, #e5e5e5);
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.2);
-    padding: 6px 14px;
-    border-radius: 999px;
+    padding: var(--spacing);
+    margin: 0 0 var(--spacing-small);
+    border-radius: var(--border_radius-full);
 }
 
 .teaserContent h4 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: #ffffff;
+    font-size: var(--font-size-main_heading);
+    font-weight: var(--font-weight-bold);
+    color: var(--white);
     margin: 0;
-    letter-spacing: -0.01em;
 }
 
 .teaserContent p {
-    font-size: 0.875rem;
-    color: var(--grey-3, #b0b0b0);
-    line-height: 1.5;
-    margin: 0 0 0.5rem 0;
+    font-size: var(--font-size-body);
+    color: var(--grey-3);
+    line-height: var(--line-height-normal);
+    margin: 0;
 }
 
 .teaserBtn {
@@ -2274,7 +2274,7 @@ Sections
 
 /* Mobile-Only CTA Button (Hidden on Desktop) */
 .teaserMobileBtn {
-    display: none;
+    display: none !important;
     margin-top: 1rem;
     padding: 10px 20px;
     border-radius: 999px;
@@ -2292,13 +2292,13 @@ Sections
 }
 
 /* Show Mobile CTA & Disable Blur Overlay on Touch / Narrow Screens */
-@media (max-width: 768px), (hover: none) {
+@media (max-width: 800px), (hover: none) {
     .teaserOverlay {
         display: none;
     }
 
     .teaserMobileBtn {
-        display: inline-flex;
+        display: inline-flex !important;
         align-items: center;
         gap: 0.35rem;
     }
