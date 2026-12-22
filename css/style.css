@@ -2259,7 +2259,7 @@ Sections
     font-weight: var(--font-weight-bold);
     color: var(--black);
     background: var(--grey-5);
-    padding: var(--spacing) var(--spacing-large);
+    padding: var(--spacing-medium) var(--spacing-large);
     border-radius: var(--border_radius-full);
     transition: transform 0.2s ease, background-color 0.2s ease;
 }
