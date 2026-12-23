@@ -428,6 +428,14 @@ header .contentItems {
     gap: var(--spacing);
 }
 
+@media only screen and (max-width: 800px) {
+
+    header {
+     margin: 0;   
+    }
+
+}
+
 /* Content */
 
 header .headerLogo {
