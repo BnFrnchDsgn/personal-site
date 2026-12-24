@@ -2037,7 +2037,7 @@ Sections
     gap: var(--spacing-medium);
 }
 
-.sectionWorkTable .tableSummary h3 {
+.sectionWorkTable .tableSummary h2 {
     cursor: default;
     color: var(--grey-4);
     font-family: var(--font-body);
